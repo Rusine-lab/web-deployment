@@ -1,4 +1,10 @@
 {
   "id": "jfdawxzuaa",
-  "accessMode": "external"
+  "accessMode": "external",
+  "seoSettings": {
+    "title": "",
+    "description": "",
+    "thumbnailUrl": "",
+    "faviconUrl": "https://images.fillout.com/orgid-956172/flowpublicid-jfdawxzuaa/widgetid-default/6pEk4qSXKLGJbf5xhYTBud/images.jpg"
+  }
 }
