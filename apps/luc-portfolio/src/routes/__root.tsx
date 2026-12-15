@@ -7,7 +7,11 @@ import appCss from '../index.css?url';
 export const Route = createRootRouteWithContext<ZiteRouterContext>()({
   head: () => ({
     meta: [{ charSet: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+      { rel: 'apple-touch-icon', href: '/logo.png' },
+    ],
   }),
   component: Outlet,
   shellComponent: RootDocument,
