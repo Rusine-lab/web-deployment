@@ -3,5 +3,11 @@
   "project": {
     "name": "Web Deployment",
     "basePublicIdentifier": "4881cf634ee3823c"
+  },
+  "integrations": {
+    "github": {
+      "type": "github",
+      "connectionId": "svc_601259"
+    }
   }
 }
