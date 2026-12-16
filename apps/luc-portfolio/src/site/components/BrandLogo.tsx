@@ -13,7 +13,7 @@ export function BrandLogo({ size = 'sm', inverted = false }: BrandLogoProps) {
   return (
     <span
       aria-hidden="true"
-      className={`relative inline-flex overflow-hidden ${dimensions} border ${borderClass} bg-black rounded-[2px] shrink-0 transition-colors duration-200`}
+      className={`relative inline-flex overflow-hidden ${dimensions} border ${borderClass} bg-black rounded-full shrink-0 transition-colors duration-200`}
     >
       <img src="/logo.png" alt="" className="w-full h-full object-cover" />
     </span>
