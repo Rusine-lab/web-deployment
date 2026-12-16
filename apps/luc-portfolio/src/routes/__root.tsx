@@ -9,6 +9,7 @@ export const Route = createRootRouteWithContext<ZiteRouterContext>()({
     meta: [{ charSet: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
     links: [
       { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', type: 'image/png', href: '/favicon.png?v=round' },
       { rel: 'apple-touch-icon', href: '/logo.png' },
     ],
   }),
