@@ -108,7 +108,7 @@ export interface CustomPhotos {
 export const DEFAULT_PHOTOS: CustomPhotos = {
   heroPhoto: '/images/kenny_hero.jpg',
   aboutPortrait: '/images/kenny_court.jpg',
-  lifestylePhoto: '/src/assets/images/kenny_drums_illustration_1797609382879.jpg',
+  lifestylePhoto: '/images/kenny_drums_illustration_1797609382879.jpg',
 };
 
 export const KENNY_PROFILE = {
@@ -215,7 +215,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     client: 'Kigali Roast Collective',
     role: 'Frontend Developer & Figma Designer',
     span: 'wide',
-    imageUrl: '/src/assets/images/kigali_roasters_illustration_1797609564155.jpg',
+    imageUrl: '/images/kigali_roasters_illustration_1797609564155.jpg',
     imageAlt: 'Editorial illustration of a tablet showing the Rwandan Roastery storefront next to Karongi roast bags, a terracotta dripper, and coffee beans',
     technologies: ['Figma', 'React', 'TypeScript', 'Tailwind CSS'],
     summary:
@@ -243,7 +243,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     client: 'Internal Studio Tooling',
     role: 'Frontend Developer & Figma Designer',
     span: 'compact',
-    imageUrl: '/src/assets/images/apex_ui_illustration_1797609566637.jpg',
+    imageUrl: '/images/apex_ui_illustration_1797609566637.jpg',
     imageAlt: 'Editorial illustration of a UI component kit laptop, color swatch fans, and IRIHO Kennedy Kenny sketching wireframes at a studio desk',
     technologies: ['Figma Tokens', 'React', 'Tailwind CSS', 'Accessibility'],
     summary:
@@ -271,7 +271,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     client: 'Acoustic Collective',
     role: 'Frontend Developer & Visual Designer',
     span: 'compact',
-    imageUrl: '/src/assets/images/kivu_live_illustration_1797609566574.jpg',
+    imageUrl: '/images/kivu_live_illustration_1797609566574.jpg',
     imageAlt: 'Editorial illustration of an intimate Kigali acoustic music showcase stage with guitar, mic, and setlist schedule laptop',
     technologies: ['React', 'Web Audio API', 'Figma', 'Motion'],
     summary:
@@ -299,7 +299,7 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     client: 'Kigali Streetball Invitational',
     role: 'Graphic Designer',
     span: 'compact',
-    imageUrl: '/src/assets/images/court_culture_illustration_1797609565512.jpg',
+    imageUrl: '/images/court_culture_illustration_1797609565512.jpg',
     imageAlt: 'Editorial illustration flat-lay of vermilion and charcoal streetball court posters, jersey numbers, and crest patches',
     technologies: ['Illustrator', 'Figma', 'Print Design', 'Typography'],
     summary:
@@ -495,7 +495,7 @@ export const HOBBY_STORIES: HobbyStoryItem[] = [
     subtitle: 'Espresso calibration, botanical zero-proof menus & pop-up bar craft',
     description:
       'Espresso, latte art and fresh mocktails — my favorite way to unwind.',
-    staticImageUrl: '/src/assets/images/kenny_barista_illustration_1797609383746.jpg',
+    staticImageUrl: '/images/kenny_barista_illustration_1797609383746.jpg',
     imageAlt: 'Editorial illustration of IRIHO Kennedy Kenny pouring espresso into a citrus mocktail behind a Kigali espresso bar',
     highlights: [
       'Espresso dialing',
@@ -598,7 +598,8 @@ export function loadCustomPhotos(): CustomPhotos {
       parsed.lifestylePhoto === '/images/kenny_drums_rhythm_1796115489986.jpg' ||
       parsed.lifestylePhoto === '/src/assets/images/rwandan_drums_groove_1797608728466.jpg' ||
       parsed.lifestylePhoto === '/src/assets/images/kenny_drums_session_1797608963409.jpg' ||
-      parsed.lifestylePhoto === '/src/assets/images/kenny_drums_17_1797609185032.jpg'
+      parsed.lifestylePhoto === '/src/assets/images/kenny_drums_17_1797609185032.jpg' ||
+      parsed.lifestylePhoto === '/src/assets/images/kenny_drums_illustration_1797609382879.jpg'
     ) {
       parsed.lifestylePhoto = DEFAULT_PHOTOS.lifestylePhoto;
     }
