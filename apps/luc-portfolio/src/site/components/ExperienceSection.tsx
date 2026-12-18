@@ -41,8 +41,7 @@ export function ExperienceSection() {
               Where I’ve <span className="italic font-semibold">worked and trained.</span>
             </h2>
             <p className="text-sm text-[#4A4E43] dark:text-[#CFC7B8] leading-relaxed">
-              Frontend engineering, Figma UI/UX systems, graphic design, and applied design
-              studies.
+              Where I've worked and learned.
             </p>
 
             {/* Filter Switch */}
@@ -167,8 +166,7 @@ export function ExperienceSection() {
                 </h3>
               </div>
               <p className="text-sm text-[#4A4E43] dark:text-[#CFC7B8] max-w-md leading-relaxed">
-                Alongside engineering and design, I work fluently across French and English with
-                formal language and business competition credentials.
+                Fluent in French and English.
               </p>
             </div>
           </ScrollFlipCard>

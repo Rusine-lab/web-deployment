@@ -15,25 +15,25 @@ const PILLARS = [
     index: '01',
     icon: Code2,
     title: 'Frontend Engineering',
-    detail: 'Accessible React, TypeScript, and Tailwind interfaces built to move fast on every screen.',
+    detail: 'Fast React interfaces.',
   },
   {
     index: '02',
     icon: Layers,
     title: 'Figma UI/UX Systems',
-    detail: 'Structured component kits, responsive tokens, and prototypes built for clean code handoff.',
+    detail: 'Prototypes ready to build.',
   },
   {
     index: '03',
     icon: Palette,
     title: 'Graphic & Brand Design',
-    detail: 'Visual identities, Swiss-grid event posters, print collateral, and campaign graphics.',
+    detail: 'Logos, posters and campaigns.',
   },
   {
     index: '04',
     icon: Gauge,
     title: 'Performance & Delivery',
-    detail: 'Accessible, responsive builds tuned for real-world speed, clarity, and reliability.',
+    detail: 'Quick on every screen.',
   },
 ];
 

@@ -77,8 +77,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               Projects &amp; <span className="italic font-semibold">case studies.</span>
             </h2>
             <p className="text-sm text-[#4A4E43] dark:text-[#CFC7B8]">
-              Open any study to review the context, architecture, deliverables, and measurable
-              results.
+              Tap a project to see the story.
             </p>
           </div>
 

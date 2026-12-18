@@ -333,9 +333,7 @@ export function HobbiesPage({
 
               <div className="lg:col-span-4">
                 <p className="text-sm sm:text-base text-[#4A4E43] dark:text-[#CFC7B8] leading-relaxed">
-                  Everything outside client engineering and Figma work—pulling espresso shots and
-                  craft mocktails, running point guard in Kigali, and keeping pocket time on acoustic
-                  drums.
+                  Coffee, basketball and drums.
                 </p>
               </div>
             </div>

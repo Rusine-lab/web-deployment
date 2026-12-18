@@ -122,11 +122,11 @@ export const KENNY_PROFILE = {
     'Graphic & Brand Identity Designer',
     'Responsive Web & Performance Specialist',
   ],
-  bio: "Known around Kigali as Sir Kenny, I'm a Frontend Developer, Figma UI/UX Designer, and Graphic Designer building fast, accessible web interfaces and distinct visual identities.",
+  bio: "I'm Sir Kenny — a frontend developer and designer in Kigali, building fast websites and bold visual identities.",
   extendedBio:
-    'My work lives at the intersection of clean React & TypeScript engineering, thoughtful Figma design systems, and crisp editorial visual direction built to perform across every screen.',
+    'Clean code, thoughtful design, sharp visuals.',
   goals:
-    "Right now I'm partnering with startups, founders, and creative teams on web applications, reusable UI component libraries, and brand visual identities from concept to live deployment.",
+    "Open to work with startups, founders and creative teams.",
   location: 'Kigali, Rwanda',
   availability: 'Available for frontend & design work',
   contacts: {
@@ -146,22 +146,22 @@ export const HOME_HIGHLIGHTS = [
   {
     value: 'Frontend',
     label: 'React, TypeScript & Tailwind',
-    context: 'Production interfaces built directly from Figma specs',
+    context: 'Figma to live code',
   },
   {
     value: 'UI/UX',
     label: 'Figma Design Systems',
-    context: 'Component libraries, prototypes & clean handoff',
+    context: 'Prototypes & components',
   },
   {
     value: 'Graphic',
     label: 'Brand & Editorial Design',
-    context: 'Visual identities, posters & print layouts',
+    context: 'Logos, posters & print',
   },
   {
     value: '99/100',
     label: 'Speed & Accessibility',
-    context: 'Semantic markup, keyboard focus & sub-second loads',
+    context: 'Fast & accessible',
   },
 ];
 
@@ -170,11 +170,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'frontend-engineering',
     index: '01',
     title: 'Frontend Engineering',
-    focus: 'Shipping fast, accessible React and TypeScript interfaces built with semantic HTML and crisp motion.',
+    focus: 'Fast, accessible React interfaces.',
     highlights: [
-      'Modular React + TypeScript architecture & reusable UI primitives',
-      'Responsive Tailwind CSS layouts tuned for mobile and widescreen',
-      'Clean state management, keyboard accessibility & smooth transitions',
+      'React + TypeScript',
+      'Responsive layouts',
+      'Smooth, accessible UI',
     ],
     tools: ['React', 'TypeScript', 'Tailwind CSS', 'Motion', 'Vite'],
   },
@@ -182,11 +182,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'figma-ui-systems',
     index: '02',
     title: 'Figma UI & Systems',
-    focus: 'Structuring user flows, tokens, and component libraries that bridge design and engineering cleanly.',
+    focus: 'User flows and component systems.',
     highlights: [
-      'Auto-layout component systems, color variables & spacing scales',
-      'Interactive prototypes tested for real mobile and desktop flows',
-      'Clear developer handoff specs with zero guesswork',
+      'Component systems',
+      'Clickable prototypes',
+      'Clean developer handoff',
     ],
     tools: ['Figma', 'Design Tokens', 'Prototyping', 'Wireframing', 'A11y'],
   },
@@ -194,11 +194,11 @@ export const SKILL_GROUPS: SkillGroup[] = [
     id: 'graphic-design',
     index: '03',
     title: 'Graphic & Brand Design',
-    focus: 'Giving products, studios, and local campaigns a clear editorial identity people remember.',
+    focus: 'Identities people remember.',
     highlights: [
-      'Brand marks, typography pairings & balanced color direction',
-      'Editorial posters, campaign banners, flyers & print collateral',
-      'Ready-to-publish social templates for fast team updates',
+      'Logos & brand identity',
+      'Posters & flyers',
+      'Social media templates',
     ],
     tools: ['Illustrator', 'Photoshop', 'Figma Print Specs', 'Brand Systems'],
   },
@@ -298,7 +298,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     category: 'React & TypeScript',
     timeline: '1–3 Weeks',
     description:
-      'Custom responsive websites, interactive portfolios, and production React & TypeScript web applications built for fast load times and clean accessibility.',
+      'Fast, responsive websites and web apps.',
     deliverables: [
       'React & TypeScript Web Applications',
       'Responsive Portfolio & Company Sites',
@@ -312,7 +312,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     category: 'Product Design',
     timeline: '1–2 Weeks',
     description:
-      'User flows, clickable Figma prototypes, and scalable auto-layout component libraries structured for seamless developer handoff.',
+      'Figma designs and prototypes, ready to build.',
     deliverables: [
       'Figma Component Libraries & Tokens',
       'Mobile & Desktop UI Wireframes',
@@ -326,7 +326,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     category: 'Visual Identity',
     timeline: '3–10 Days',
     description:
-      'Logos, typography systems, event posters, campaign flyers, and print collateral crafted with disciplined editorial layout.',
+      'Logos, posters and print designs.',
     deliverables: [
       'Logos & Visual Identity Systems',
       'Event Posters, Banners & Flyers',
@@ -387,7 +387,7 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     organization: 'Freelance & Studio Commissions',
     location: 'Kigali & Remote',
     detail:
-      'Designing component libraries in Figma and shipping responsive React & TypeScript websites, storefronts, and interactive web experiences for startups and brands.',
+      'Designing and building websites for startups and brands.',
     achievements: [
       'Built mobile-first storefronts and studio web apps achieving 99/100 performance scores',
       'Cut typical small-business site turnaround from 3 weeks to 5 days using reusable UI kits',
@@ -400,7 +400,7 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     organization: 'Independent Creative Practice',
     location: 'Kigali, Rwanda',
     detail:
-      'Creating cohesive visual identities, Swiss-grid event posters, print collateral, and social launch templates for local brands and cultural events.',
+      'Logos, posters and social content for local brands and events.',
     achievements: [
       'Delivered complete event branding, 300+ printed posters, and live social templates',
       'Aligned digital UI styling closely with physical print collateral for clients',
@@ -413,7 +413,7 @@ export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
     organization: 'Applied Web & Design Studies',
     location: 'Kigali, Rwanda',
     detail:
-      'Focused study in semantic HTML, React & TypeScript architecture, Figma auto-layout systems, web accessibility, and editorial print typography.',
+      'Web development, UI design and typography.',
     achievements: [
       'Built 24+ accessible UI components from early wireframe to live deployment',
       'Maintained strict mobile performance and keyboard accessibility standards',
@@ -430,7 +430,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     issuer: 'French Ministry of National Education',
     level: 'B2 · Independent Upper-Intermediate',
     summary:
-      'Officially certified French B2 proficiency—supporting clear technical collaboration, client presentations, structured persuasion, and fluent written communication.',
+      'Certified upper-intermediate French.',
   },
   {
     id: 'duolingo-b2',
@@ -440,7 +440,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     issuer: 'Duolingo English Test',
     level: 'B2 · Upper-Intermediate Proficiency',
     summary:
-      'Verified B2 proficiency across English reading, writing, listening, and speaking for remote software teams, product documentation, and international client briefs.',
+      'Certified upper-intermediate English.',
   },
   {
     id: 'educate-business',
@@ -450,7 +450,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     issuer: 'Educate! Leadership & Entrepreneurship',
     level: 'Certified Competition Graduate',
     summary:
-      'Earned through competitive business pitching, market discovery, financial planning, and designing practical venture solutions.',
+      'Business pitching and planning competition.',
   },
 ];
 
@@ -466,13 +466,13 @@ export const HOBBY_STORIES: HobbyStoryItem[] = [
     title: 'Specialty Barista & Bartending',
     subtitle: 'Espresso calibration, botanical zero-proof menus & pop-up bar craft',
     description:
-      'Away from code and design, I love the tactile rhythm behind an espresso bar—dialing in single-origin Rwandan Bourbon beans, steaming silky micro-foam, and mixing seasonal hibiscus and citrus mocktails for weekend gallery pop-ups.',
+      'Espresso, latte art and fresh mocktails — my favorite way to unwind.',
     staticImageUrl: '/images/kenny_barista_craft_1796115490177.jpg',
     imageAlt: 'IRIHO Kennedy Kenny preparing a craft citrus and espresso drink behind a bar',
     highlights: [
-      'Dialing 1:2.0 espresso extractions and calibrating grind size by humidity',
-      'Pre-batching hibiscus and citrus reductions for effortless service flow',
-      'Designing printed bar cards alongside consistent signature pours',
+      'Espresso dialing',
+      'Signature mocktails',
+      'Bar menu design',
     ],
     metrics: [
       { label: 'Drinks / Night', value: '220+' },
@@ -487,15 +487,15 @@ export const HOBBY_STORIES: HobbyStoryItem[] = [
     title: 'Basketball · Point Guard Play',
     subtitle: 'Dream Hoopers, 5v5 & 3x3 runs, and floor leadership',
     description:
-      'Running point guard keeps me sharp physically and mentally. Reading defenses a step early, communicating switches, and keeping teammates composed late in the fourth quarter mirrors the calm focus I bring to tight product sprints.',
+      'Point guard for Dream Hoopers. The court keeps me sharp and focused.',
     staticImageUrl: '/images/kenny_dribble.jpg',
     teamName: 'Dream Hoopers',
     teamLogoUrl: '/images/dream_hoopers_logo.jpg',
     imageAlt: 'IRIHO Kennedy Kenny dribbling a basketball on an outdoor court in Kigali',
     highlights: [
-      'Point guard floor general across 5v5 and 3x3 local Kigali competitions',
-      'Perimeter defensive energy and fast-break decision-making',
-      'Team captaincy focused on communication and poise under pressure',
+      '5v5 & 3x3 point guard',
+      'Defense & fast breaks',
+      'Team leadership',
     ],
     metrics: [
       { label: 'Position', value: 'Point Guard' },
@@ -510,13 +510,13 @@ export const HOBBY_STORIES: HobbyStoryItem[] = [
     title: 'Acoustic Drums & Live Grooves',
     subtitle: 'Evening rehearsals, neo-soul pocket timing & studio percussion',
     description:
-      'Sitting behind an acoustic maple kit is my favorite evening reset. Small-room acoustic sessions leave nowhere to hide—every dynamic shift and pocket groove relies on listening closely to vocalists and keys.',
+      'Drumming is my evening reset — all about rhythm and listening.',
     imageKey: 'lifestylePhoto',
     imageAlt: 'Acoustic drum kit with brass cymbals under warm stage lighting',
     highlights: [
-      'Steady pocket grooves across neo-soul, Afro-fusion, and acoustic showcases',
-      'Dynamic brush and stick control tailored for intimate rooms',
-      'Weekly rehearsals and local studio percussion collaborations',
+      'Neo-soul & Afro-fusion',
+      'Brush & stick control',
+      'Weekly rehearsals',
     ],
     metrics: [
       { label: 'Live Sets', value: '15+' },

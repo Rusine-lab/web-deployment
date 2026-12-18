@@ -130,8 +130,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               Say hello or <span className="italic font-semibold text-[#C5A46D]">start a project.</span>
             </h2>
             <p className="text-sm sm:text-base text-[#DED6C8] leading-relaxed">
-              Send over a web development, Figma UI/UX, or graphic design brief—or reach out
-              directly on WhatsApp for collaborations.
+              Have a project? Send a message or WhatsApp me.
             </p>
           </div>
         </ScrollFlipCard>

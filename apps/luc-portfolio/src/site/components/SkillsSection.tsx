@@ -34,8 +34,7 @@ export function SkillsSection({ onRequestService }: SkillsSectionProps) {
               </h2>
             </div>
             <p className="text-sm text-[#DED6C8] max-w-md leading-relaxed">
-              Practical frontend engineering, Figma UI/UX systems, and graphic design habits built
-              across responsive web launches and visual identities.
+              Code, design and visuals — done well.
             </p>
           </div>
         </ScrollFlipCard>
