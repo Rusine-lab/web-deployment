@@ -486,8 +486,8 @@ export const HOBBY_STORIES: HobbyStoryItem[] = [
     subtitle: 'Remera Hoops Club, 5v5 & 3x3 runs, and floor leadership',
     description:
       'Running point guard keeps me sharp physically and mentally. Reading defenses a step early, communicating switches, and keeping teammates composed late in the fourth quarter mirrors the calm focus I bring to tight product sprints.',
-    imageKey: 'aboutPortrait',
-    imageAlt: 'IRIHO Kennedy Kenny competing on the basketball court',
+    staticImageUrl: '/images/kenny_dribble.jpg',
+    imageAlt: 'IRIHO Kennedy Kenny dribbling a basketball on an outdoor court in Kigali',
     highlights: [
       'Point guard floor general across 5v5 and 3x3 local Kigali competitions',
       'Perimeter defensive energy and fast-break decision-making',
