@@ -104,8 +104,8 @@ export interface CustomPhotos {
 }
 
 export const DEFAULT_PHOTOS: CustomPhotos = {
-  heroPhoto: '/images/hero_studio_portrait_1796114850714.jpg',
-  aboutPortrait: '/images/kenny_basketball_court_1796115490742.jpg',
+  heroPhoto: '/images/kenny_hero.jpg',
+  aboutPortrait: '/images/kenny_court.jpg',
   lifestylePhoto: '/images/kenny_drums_rhythm_1796115489986.jpg',
 };
 
