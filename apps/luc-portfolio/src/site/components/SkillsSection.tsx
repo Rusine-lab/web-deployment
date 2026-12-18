@@ -91,6 +91,33 @@ export function SkillsSection({ onRequestService }: SkillsSectionProps) {
           ))}
         </div>
 
+        {/* Personal photo space */}
+        <ScrollFlipCard direction="up" flipDegrees={14} distance={34}>
+          <figure className="editorial-card-dark overflow-hidden grid grid-cols-1 md:grid-cols-5">
+            <div className="md:col-span-2 aspect-[3/4] md:aspect-auto md:min-h-[460px]">
+              <img
+                src="/images/kenny_skills.jpg"
+                alt="IRIHO Kennedy Kenny standing by a brick wall, looking out"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <figcaption className="md:col-span-3 p-6 sm:p-10 flex flex-col justify-center gap-4">
+              <div className="flex items-center gap-3">
+                <span className="w-6 h-[1px] bg-[#C5A46D]" aria-hidden="true" />
+                <p className="text-xs font-mono text-[#C5A46D]">Focus &amp; Discipline</p>
+              </div>
+              <p className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#FAF8F3] leading-tight">
+                Every skill starts with <span className="italic text-[#C5A46D]">showing up.</span>
+              </p>
+              <p className="text-sm text-[#DED6C8] leading-relaxed max-w-md">
+                The same focus I bring to the court goes into every interface I build and every
+                design I shape.
+              </p>
+            </figcaption>
+          </figure>
+        </ScrollFlipCard>
+
         {/* Interactive Studio Sandbox (Figma & Design) */}
         <ScrollFlipCard direction="up" flipDegrees={14} distance={34}>
           <InteractiveCraftLab />
