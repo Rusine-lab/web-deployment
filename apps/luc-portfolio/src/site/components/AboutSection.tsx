@@ -214,7 +214,7 @@ export function AboutSection({ theme, photos, onOpenPhotoUpload }: AboutSectionP
         <div className="space-y-10">
           <AlternatingStoryRow
             index={0}
-            src={photos.heroPhoto}
+            src="/images/kenny_cap.jpg"
             alt="IRIHO Kennedy Kenny studio portrait for frontend and design practice"
             kicker="01 · Engineering & Code"
             title="Frontend Engineering & React Craft"
