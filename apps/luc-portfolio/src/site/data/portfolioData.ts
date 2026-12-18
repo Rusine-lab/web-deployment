@@ -92,6 +92,8 @@ export interface HobbyStoryItem {
   description: string;
   imageKey?: keyof CustomPhotos;
   staticImageUrl?: string;
+  teamName?: string;
+  teamLogoUrl?: string;
   imageAlt: string;
   highlights: string[];
   metrics: ProjectMetric[];
@@ -483,10 +485,12 @@ export const HOBBY_STORIES: HobbyStoryItem[] = [
     index: '02',
     kicker: 'Hobby 02 · Kigali Courts',
     title: 'Basketball · Point Guard Play',
-    subtitle: 'Remera Hoops Club, 5v5 & 3x3 runs, and floor leadership',
+    subtitle: 'Dream Hoopers, 5v5 & 3x3 runs, and floor leadership',
     description:
       'Running point guard keeps me sharp physically and mentally. Reading defenses a step early, communicating switches, and keeping teammates composed late in the fourth quarter mirrors the calm focus I bring to tight product sprints.',
     staticImageUrl: '/images/kenny_dribble.jpg',
+    teamName: 'Dream Hoopers',
+    teamLogoUrl: '/images/dream_hoopers_logo.jpg',
     imageAlt: 'IRIHO Kennedy Kenny dribbling a basketball on an outdoor court in Kigali',
     highlights: [
       'Point guard floor general across 5v5 and 3x3 local Kigali competitions',
@@ -539,7 +543,7 @@ export const HOBBY_NOTES: TestimonialItem[] = [
       'On the court, Sir Kenny sees plays a step early. He brings steady defensive energy, keeps our guards organized, and sets the tone in the locker room through all four quarters.',
     author: 'Coach Patrick Nshuti',
     role: 'Head Coach',
-    organization: 'Remera Hoops Club',
+    organization: 'Dream Hoopers',
     discipline: 'Basketball',
     outcome: 'Team captain · 2x MVP finalist',
   },

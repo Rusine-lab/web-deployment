@@ -114,6 +114,20 @@ function HobbyStoryBand({
             </p>
           </div>
 
+          {story.teamLogoUrl && (
+            <div className="inline-flex items-center gap-3 border border-[#DED6C8] dark:border-[#363B30] bg-[#FAF8F3] dark:bg-[#2C3028] pr-4 rounded-[2px]">
+              <img
+                src={story.teamLogoUrl}
+                alt={`${story.teamName ?? 'Team'} logo`}
+                className="h-14 w-24 object-cover bg-black"
+              />
+              <div className="leading-tight">
+                <span className="block font-mono text-[10px] uppercase tracking-widest text-[#C5A46D]">Played for</span>
+                <span className="block text-sm font-semibold text-[#252821] dark:text-[#FAF8F3]">{story.teamName}</span>
+              </div>
+            </div>
+          )}
+
           <p className="text-sm sm:text-base text-[#4A4E43] dark:text-[#CFC7B8] leading-relaxed max-w-[60ch]">
             {story.description}
           </p>
