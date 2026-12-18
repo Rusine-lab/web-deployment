@@ -110,32 +110,32 @@ export function PhotoUploadModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#252821]/75 dark:bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#121311]/75 dark:bg-black/80 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-xl rounded-sm bg-[#FAF8F3] dark:bg-[#252821] border border-[#DED6C8] dark:border-[#DED6C8]/20 overflow-hidden text-[#252821] dark:text-[#FAF8F3] shadow-[0_24px_60px_rgba(37,40,33,0.22)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-xl rounded-[2px] bg-[#FFFFFF] dark:bg-[#151715] border border-[#E4E4DF] dark:border-[#262824] overflow-hidden text-[#121311] dark:text-[#F4F4F0] shadow-[0_24px_60px_rgba(0,0,0,0.22)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
           >
-            <div className="px-4 sm:px-6 py-4 border-b border-[#DED6C8] dark:border-[#DED6C8]/15 flex items-center justify-between gap-4">
+            <div className="px-4 sm:px-6 py-4 border-b border-[#E4E4DF] dark:border-[#262824] flex items-center justify-between gap-4">
               <div>
                 <h2
                   id="photo-modal-title"
-                  className="font-display text-2xl font-bold text-[#252821] dark:text-[#FAF8F3]"
+                  className="font-display text-xl font-bold text-[#121311] dark:text-[#F4F4F0]"
                 >
-                  Upload Your 2–3 Personal Photos
+                  Customize Portfolio Photos
                 </h2>
-                <p className="text-xs text-[#5B5F52] dark:text-[#CFC7B8]">
-                  Replace any slot with your own photos from your device.
+                <p className="text-xs text-[#5A5B56] dark:text-[#A6A69E]">
+                  Swap any portrait or hobby photo from your device.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close photo uploader"
-                className="inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-sm border border-[#DED6C8] dark:border-[#383D32] text-[#252821] dark:text-[#FAF8F3] hover:border-[#A65B43] dark:hover:border-[#D47E63] hover:text-[#A65B43] dark:hover:text-[#D47E63] transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-[2px] border border-[#E4E4DF] dark:border-[#262824] text-[#121311] dark:text-[#F4F4F0] hover:border-[#D9381E] dark:hover:border-[#EE4B2F] transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -145,26 +145,26 @@ export function PhotoUploadModal({
               {slots.map((slot) => (
                 <div
                   key={slot.key}
-                  className="rounded-sm border border-[#DED6C8] dark:border-[#DED6C8]/20 bg-[#F3EBDD] dark:bg-[#2C3028] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4"
+                  className="rounded-[2px] border border-[#E4E4DF] dark:border-[#262824] bg-[#F6F6F3] dark:bg-[#0D0E0D] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4"
                 >
                   <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                     <img
                       src={photos[slot.key]}
                       alt={slot.label}
                       referrerPolicy="no-referrer"
-                      className="w-16 h-12 rounded-[2px] object-cover border border-[#DED6C8] dark:border-[#383D32] shrink-0 bg-[#FAF8F3] dark:bg-[#23261F]"
+                      className="w-16 h-12 rounded-[2px] object-cover border border-[#E4E4DF] dark:border-[#262824] shrink-0 bg-[#FFFFFF] dark:bg-[#151715]"
                     />
                     <div className="min-w-0">
-                      <div className="text-sm font-semibold text-[#252821] dark:text-[#FAF8F3] truncate">
+                      <div className="text-sm font-semibold text-[#121311] dark:text-[#F4F4F0] truncate">
                         {slot.label}
                       </div>
-                      <div className="text-xs text-[#5B5F52] dark:text-[#A8A295] line-clamp-2 sm:truncate">
+                      <div className="text-xs text-[#5A5B56] dark:text-[#A6A69E] line-clamp-2 sm:truncate">
                         {slot.hint}
                       </div>
                     </div>
                   </div>
 
-                  <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] sm:min-h-[38px] text-xs font-semibold text-[#252821] dark:text-[#FAF8F3] bg-[#FAF8F3] dark:bg-[#23261F] border border-[#DED6C8] dark:border-[#383D32] hover:bg-[#A65B43] dark:hover:bg-[#A65B43] hover:text-[#FAF8F3] hover:border-[#A65B43] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                  <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[40px] text-xs font-semibold text-[#121311] dark:text-[#F4F4F0] bg-[#FFFFFF] dark:bg-[#151715] border border-[#E4E4DF] dark:border-[#262824] hover:bg-[#D9381E] dark:hover:bg-[#EE4B2F] hover:text-white hover:border-transparent rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Choose Photo</span>
                     <input
@@ -178,20 +178,20 @@ export function PhotoUploadModal({
               ))}
 
               {statusMessage && (
-                <p role="status" className="text-xs font-medium text-[#A65B43] dark:text-[#D47E63]">
+                <p role="status" className="text-xs font-medium text-[#D9381E] dark:text-[#EE4B2F]">
                   {statusMessage}
                 </p>
               )}
             </div>
 
-            <div className="px-4 sm:px-6 py-4 border-t border-[#DED6C8] dark:border-[#DED6C8]/15 bg-[#F3EBDD] dark:bg-[#2C3028] flex items-center justify-between gap-3 sm:gap-4">
+            <div className="px-4 sm:px-6 py-4 border-t border-[#E4E4DF] dark:border-[#262824] bg-[#F6F6F3] dark:bg-[#0D0E0D] flex items-center justify-between gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => {
                   onResetPhotos();
                   setStatusMessage('Restored default studio photography.');
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] sm:min-h-[40px] text-xs font-medium text-[#4A4E43] dark:text-[#CFC7B8] hover:text-[#252821] dark:hover:text-[#FAF8F3] border border-[#DED6C8] dark:border-[#383D32] bg-[#FAF8F3] dark:bg-[#23261F] rounded-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] text-xs font-medium text-[#5A5B56] dark:text-[#A6A69E] hover:text-[#121311] dark:hover:text-[#F4F4F0] border border-[#E4E4DF] dark:border-[#262824] bg-[#FFFFFF] dark:bg-[#151715] rounded-[2px] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Restore Defaults</span>
@@ -200,7 +200,7 @@ export function PhotoUploadModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-6 py-2.5 min-h-[44px] sm:min-h-[40px] text-sm font-semibold text-[#FAF8F3] bg-[#A65B43] hover:bg-[#8E4B35] rounded-sm transition-colors cursor-pointer"
+                className="px-6 py-2.5 min-h-[40px] text-sm font-semibold text-white bg-[#D9381E] hover:bg-[#B82D17] dark:bg-[#EE4B2F] rounded-[2px] transition-colors cursor-pointer"
               >
                 Done
               </button>

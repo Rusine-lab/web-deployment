@@ -27,9 +27,9 @@ import { SplashScreen } from './components/SplashScreen';
 
 const SECTION_IDS: SectionId[] = [
   'hero',
+  'projects',
   'about',
   'skills',
-  'projects',
   'experience',
   'hobbies',
   'contact',
@@ -48,14 +48,17 @@ function mapLegacyHashToTarget(hash: string): SectionId {
 const THEME_STORAGE_KEY = 'kenny-portfolio-theme-v2';
 
 function loadInitialTheme(): 'light' | 'dark' {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
   } catch {
     // ignore storage read errors
   }
-  return 'dark';
+  return 'light';
 }
 
 export default function App() {
@@ -113,7 +116,7 @@ export default function App() {
     }
   }, []);
 
-  // Track active section smoothly while scrolling across all sections (including Hobbies before Contact)
+  // Track active section smoothly while scrolling
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -171,9 +174,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-dvh bg-[#F3EBDD] dark:bg-[#252821] text-[#252821] dark:text-[#FAF8F3] flex flex-col transition-colors duration-200">
+      <div className="relative min-h-dvh bg-[#F6F6F3] dark:bg-[#0D0E0D] text-[#121311] dark:text-[#F4F4F0] flex flex-col transition-colors duration-200">
         <SplashScreen
           visible={splashVisible}
+          theme={theme}
           onComplete={() => setSplashVisible(false)}
         />
 
@@ -191,25 +195,19 @@ export default function App() {
           <HeroSection
             photos={photos}
             onNavigateSection={scrollToTarget}
-            onOpenPhotoUpload={() => setPhotoModalOpen(true)}
           />
-
-          <AboutSection
-            theme={theme}
-            photos={photos}
-            onOpenPhotoUpload={() => setPhotoModalOpen(true)}
-          />
-
-          <SkillsSection onRequestService={handleRequestService} />
 
           <ProjectsSection onSelectProject={(project) => setSelectedProjectId(project.id)} />
+
+          <AboutSection />
+
+          <SkillsSection onRequestService={handleRequestService} />
 
           <ExperienceSection />
 
           <HobbiesPage
             photos={photos}
             onNavigateSection={scrollToTarget}
-            onOpenPhotoUpload={() => setPhotoModalOpen(true)}
           />
 
           <ContactSection preselectedService={preselectedService} />
