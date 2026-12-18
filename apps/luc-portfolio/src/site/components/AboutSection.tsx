@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { Camera, Code2, Gauge, Layers, Palette } from 'lucide-react';
 import { CustomPhotos, KENNY_PROFILE } from '../data/portfolioData';
 import { ScrollFlipCard, ScrollTiltFrame } from './ScrollPrimitives';
-import { StudioSculpture3D } from './StudioSculpture3D';
 
 interface AboutSectionProps {
   theme: 'light' | 'dark';
@@ -204,11 +203,6 @@ export function AboutSection({ theme, photos, onOpenPhotoUpload }: AboutSectionP
             })}
           </div>
         </div>
-
-        {/* Interactive Three.js 3D Kinetic Studio Sculpture */}
-        <ScrollFlipCard direction="up" flipDegrees={14} distance={40}>
-          <StudioSculpture3D theme={theme} />
-        </ScrollFlipCard>
 
         {/* Alternating Editorial Studio Story Rows */}
         <div className="space-y-10">

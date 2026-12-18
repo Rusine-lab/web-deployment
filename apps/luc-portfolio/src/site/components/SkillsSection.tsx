@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { SERVICE_OFFERINGS, SKILL_GROUPS } from '../data/portfolioData';
-import { InteractiveCraftLab } from './InteractiveCraftLab';
 import { ScrollFlipCard } from './ScrollPrimitives';
 
 interface SkillsSectionProps {
@@ -116,11 +115,6 @@ export function SkillsSection({ onRequestService }: SkillsSectionProps) {
               </p>
             </figcaption>
           </figure>
-        </ScrollFlipCard>
-
-        {/* Interactive Studio Sandbox (Figma & Design) */}
-        <ScrollFlipCard direction="up" flipDegrees={14} distance={34}>
-          <InteractiveCraftLab />
         </ScrollFlipCard>
 
         {/* Services Editorial Ledger (Focused on Engineering & Design) */}
