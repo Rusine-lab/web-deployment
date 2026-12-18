@@ -108,7 +108,7 @@ export interface CustomPhotos {
 export const DEFAULT_PHOTOS: CustomPhotos = {
   heroPhoto: '/images/kenny_hero.jpg',
   aboutPortrait: '/images/kenny_court.jpg',
-  lifestylePhoto: '/images/kenny_drums_rhythm_1796115489986.jpg',
+  lifestylePhoto: '/src/assets/images/kenny_drums_illustration_1797609382879.jpg',
 };
 
 export const KENNY_PROFILE = {
@@ -144,24 +144,24 @@ export const KENNY_PROFILE = {
 
 export const HOME_HIGHLIGHTS = [
   {
-    value: 'Frontend',
-    label: 'React, TypeScript & Tailwind',
-    context: 'Figma to live code',
-  },
-  {
-    value: 'UI/UX',
-    label: 'Figma Design Systems',
-    context: 'Prototypes & components',
-  },
-  {
-    value: 'Graphic',
-    label: 'Brand & Editorial Design',
-    context: 'Logos, posters & print',
-  },
-  {
     value: '99/100',
     label: 'Speed & Accessibility',
-    context: 'Fast & accessible',
+    context: 'Lighthouse audited builds',
+  },
+  {
+    value: '0.7s',
+    label: 'Mobile Load Time',
+    context: 'Optimized for cellular networks',
+  },
+  {
+    value: '24+',
+    label: 'UI System Modules',
+    context: 'Figma tokens to React code',
+  },
+  {
+    value: 'FR / EN',
+    label: 'Bilingual Certified',
+    context: 'DELF B2 · Duolingo B2',
   },
 ];
 
@@ -215,8 +215,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     client: 'Kigali Roast Collective',
     role: 'Frontend Developer & Figma Designer',
     span: 'wide',
-    imageUrl: '/images/project_fintech_ledger_1796114852082.jpg',
-    imageAlt: 'Tablet showing the clean mobile-first web storefront layout',
+    imageUrl: '/src/assets/images/kigali_roasters_illustration_1797609564155.jpg',
+    imageAlt: 'Editorial illustration of a tablet showing the Rwandan Roastery storefront next to Karongi roast bags, a terracotta dripper, and coffee beans',
     technologies: ['Figma', 'React', 'TypeScript', 'Tailwind CSS'],
     summary:
       'Rebuilt the ordering flow and coffee roast catalog for Kigali Roast Collective so customers on mobile phones can check tasting notes and place pickup orders without wrestling with slow menus.',
@@ -243,8 +243,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     client: 'Internal Studio Tooling',
     role: 'Frontend Developer & Figma Designer',
     span: 'compact',
-    imageUrl: '/images/project_kinetic_system_1796114852780.jpg',
-    imageAlt: 'Modular interface grid frames showing reusable UI layout components',
+    imageUrl: '/src/assets/images/apex_ui_illustration_1797609566637.jpg',
+    imageAlt: 'Editorial illustration of a UI component kit laptop, color swatch fans, and IRIHO Kennedy Kenny sketching wireframes at a studio desk',
     technologies: ['Figma Tokens', 'React', 'Tailwind CSS', 'Accessibility'],
     summary:
       'Put together a starter kit of accessible React and Tailwind patterns paired with matching Figma variables so new client sites skip boilerplate.',
@@ -262,6 +262,34 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    id: 'acoustic-session-stage',
+    title: 'Kivu Live Session Archive',
+    subtitle: 'Interactive setlist explorer & ticketing portal for acoustic showcases',
+    category: 'Frontend & Web',
+    year: '2025',
+    readTime: '4 min read',
+    client: 'Acoustic Collective',
+    role: 'Frontend Developer & Visual Designer',
+    span: 'compact',
+    imageUrl: '/src/assets/images/kivu_live_illustration_1797609566574.jpg',
+    imageAlt: 'Editorial illustration of an intimate Kigali acoustic music showcase stage with guitar, mic, and setlist schedule laptop',
+    technologies: ['React', 'Web Audio API', 'Figma', 'Motion'],
+    summary:
+      'Designed and coded a lightweight showcase site for Kigali live acoustic nights, pairing clean setlist timelines with instant RSVP links and tempo notes.',
+    challenge:
+      'Event guests relied on scattered WhatsApp flyers for venue times, artist lineups, and last-minute set changes.',
+    approach:
+      'Built a fast single-page schedule with real-time filterable sets and printable poster exports directly from shared Figma frames.',
+    outcome:
+      'Sold out three consecutive monthly room sessions with 92% mobile RSVP completion.',
+    deliverables: ['Interactive Schedule UI', 'RSVP Flow', 'Show Night Posters'],
+    metrics: [
+      { label: 'RSVP Rate', value: '92%' },
+      { label: 'Live Nights', value: '15+' },
+      { label: 'Mobile Share', value: '84%' },
+    ],
+  },
+  {
     id: 'swiss-type-posters',
     title: 'Court & Culture Visual Identity',
     subtitle: 'Tournament poster series, jersey graphics & match schedule system',
@@ -271,8 +299,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     client: 'Kigali Streetball Invitational',
     role: 'Graphic Designer',
     span: 'compact',
-    imageUrl: '/images/project_botanical_archive_1796114851707.jpg',
-    imageAlt: 'Printed typography layout spread and graphic poster design on studio table',
+    imageUrl: '/src/assets/images/court_culture_illustration_1797609565512.jpg',
+    imageAlt: 'Editorial illustration flat-lay of vermilion and charcoal streetball court posters, jersey numbers, and crest patches',
     technologies: ['Illustrator', 'Figma', 'Print Design', 'Typography'],
     summary:
       'Created the bold poster series, court banners, commemorative jersey prints, and social story templates for a 16-team weekend tournament.',
@@ -340,22 +368,22 @@ export const TESTIMONIALS_LIST: TestimonialItem[] = [
   {
     id: 't1',
     quote:
-      'IRIHO Kennedy Kenny rebuilt our online store and event posters in less than two weeks. Mobile orders picked up right away, and everything matched cleanly from Instagram posts down to our printed packaging.',
-    author: 'Diane Mugisha',
-    role: 'Founder',
-    organization: 'Kigali Roast Collective',
-    discipline: 'Frontend & Graphic Design',
-    outcome: '+54% mobile orders after launch',
+      'IRIHO Kennedy Kenny designed engaging, well-crafted educational tools used right inside our nursery classrooms. Every visual aid and learning tool he created feels intuitive, playful, and practical for young learners and teachers alike.',
+    author: 'Urukundo Paisible & Iyizire Gabriella',
+    role: 'Founders',
+    organization: 'SomaPlay — The solution to nursery education',
+    discipline: 'Nursery Tools & Visual Design',
+    outcome: 'Classroom learning tools designed',
   },
   {
     id: 't2',
     quote:
-      'Working with Kenny on our Figma system saved our engineering sprint. Every spacing token, hover state, and mobile breakpoint came documented clearly and translated straight into clean React code.',
-    author: 'Eric Kamanzi',
-    role: 'Product Lead',
-    organization: 'Nile Digital Studio',
-    discipline: 'Figma UI & React',
-    outcome: '3x faster sprint handoff',
+      'Working with Kenny on Earthia’s Figma architecture made a huge difference for our platform. He structured the Figma components cleanly and crafted an attractive, effortless user interface that brings our product vision to life.',
+    author: 'SHAMI Winner Igor',
+    role: 'Founder',
+    organization: 'Earthia — Intelligence for a living planet',
+    discipline: 'Figma UI/UX & Interface Design',
+    outcome: 'Figma architecture & attractive UI',
   },
   {
     id: 't3',
@@ -467,8 +495,8 @@ export const HOBBY_STORIES: HobbyStoryItem[] = [
     subtitle: 'Espresso calibration, botanical zero-proof menus & pop-up bar craft',
     description:
       'Espresso, latte art and fresh mocktails — my favorite way to unwind.',
-    staticImageUrl: '/images/kenny_barista_craft_1796115490177.jpg',
-    imageAlt: 'IRIHO Kennedy Kenny preparing a craft citrus and espresso drink behind a bar',
+    staticImageUrl: '/src/assets/images/kenny_barista_illustration_1797609383746.jpg',
+    imageAlt: 'Editorial illustration of IRIHO Kennedy Kenny pouring espresso into a citrus mocktail behind a Kigali espresso bar',
     highlights: [
       'Espresso dialing',
       'Signature mocktails',
@@ -512,7 +540,7 @@ export const HOBBY_STORIES: HobbyStoryItem[] = [
     description:
       'Drumming is my evening reset — all about rhythm and listening.',
     imageKey: 'lifestylePhoto',
-    imageAlt: 'Acoustic drum kit with brass cymbals under warm stage lighting',
+    imageAlt: 'Editorial illustration of IRIHO Kennedy Kenny playing an acoustic walnut drum kit overlooking Kigali hills at night',
     highlights: [
       'Neo-soul & Afro-fusion',
       'Brush & stick control',
@@ -551,9 +579,9 @@ export const HOBBY_NOTES: TestimonialItem[] = [
     id: 'h3',
     quote:
       'Having Kennedy on drums locks the band together. His dynamic control in small rooms gives every singer room to breathe without ever losing the pocket.',
-    author: 'Sonia Uwase',
+    author: 'Ndikumana Adam',
     role: 'Vocalist & Band Director',
-    organization: 'Acoustic Collective',
+    organization: 'Rythmix Band',
     discipline: 'Acoustic Drums',
     outcome: '15+ live acoustic showcases',
   },
@@ -565,7 +593,16 @@ export function loadCustomPhotos(): CustomPhotos {
   try {
     const raw = localStorage.getItem(PHOTOS_STORAGE_KEY);
     if (!raw) return DEFAULT_PHOTOS;
-    return { ...DEFAULT_PHOTOS, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw) as Partial<CustomPhotos>;
+    if (
+      parsed.lifestylePhoto === '/images/kenny_drums_rhythm_1796115489986.jpg' ||
+      parsed.lifestylePhoto === '/src/assets/images/rwandan_drums_groove_1797608728466.jpg' ||
+      parsed.lifestylePhoto === '/src/assets/images/kenny_drums_session_1797608963409.jpg' ||
+      parsed.lifestylePhoto === '/src/assets/images/kenny_drums_17_1797609185032.jpg'
+    ) {
+      parsed.lifestylePhoto = DEFAULT_PHOTOS.lifestylePhoto;
+    }
+    return { ...DEFAULT_PHOTOS, ...parsed };
   } catch {
     return DEFAULT_PHOTOS;
   }

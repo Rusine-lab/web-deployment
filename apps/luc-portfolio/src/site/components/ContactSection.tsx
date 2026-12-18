@@ -2,7 +2,6 @@ import { FormEvent, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Check, Copy, Send } from 'lucide-react';
 import { KENNY_PROFILE } from '../data/portfolioData';
-import { ScrollFlipCard } from './ScrollPrimitives';
 
 interface ContactSectionProps {
   preselectedService?: string;
@@ -113,45 +112,34 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-20 sm:py-28 bg-[#252821] text-[#FAF8F3] transition-colors duration-200"
+      className="py-14 sm:py-20 bg-[#121311] text-[#F4F4F0] transition-colors duration-200"
     >
-      <div className="mx-auto max-w-[1220px] px-4 sm:px-6 md:px-10 space-y-12">
-        <ScrollFlipCard direction="up" flipDegrees={14} distance={28}>
-          <div className="max-w-2xl space-y-3">
-            <div className="flex items-center gap-3">
-              <span className="w-7 h-[1px] bg-[#C5A46D]" aria-hidden="true" />
-              <p className="text-xs sm:text-sm font-mono text-[#C5A46D]">Contact</p>
-            </div>
-            <h2
-              id="contact-heading"
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#FAF8F3] leading-[0.98]"
-              style={{ textWrap: 'balance' }}
-            >
-              Say hello or <span className="italic font-semibold text-[#C5A46D]">start a project.</span>
-            </h2>
-            <p className="text-sm sm:text-base text-[#DED6C8] leading-relaxed">
-              Have a project? Send a message or WhatsApp me.
-            </p>
-          </div>
-        </ScrollFlipCard>
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-6 md:px-10 space-y-10">
+        <div className="max-w-2xl space-y-3">
+          <p className="text-xs font-mono text-[#EE4B2F]">06 / Contact</p>
+          <h2
+            id="contact-heading"
+            className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F4F4F0] leading-[1.0]"
+            style={{ textWrap: 'balance' }}
+          >
+            Say hello or start a project.
+          </h2>
+          <p className="text-sm sm:text-base text-[#A6A69E] leading-relaxed">
+            Available for frontend engineering, Figma systems, and brand design commissions.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
           {/* Left Column: Direct Channels */}
-          <ScrollFlipCard
-            direction="left"
-            flipDegrees={18}
-            distance={30}
-            className="lg:col-span-5"
-          >
-            <div className="editorial-card-dark divide-y divide-[#DED6C8]/15">
+          <div className="lg:col-span-5 studio-surface-dark divide-y divide-[#2C2F2A]">
             {contactChannels.map((channel) => (
               <div
                 key={channel.key}
                 className="p-4 sm:p-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 sm:gap-4"
               >
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="text-xs font-mono text-[#C5A46D]">{channel.label}</div>
-                  <div className="text-sm sm:text-base font-medium text-[#FAF8F3] truncate">
+                  <div className="text-xs font-mono text-[#EE4B2F]">{channel.label}</div>
+                  <div className="text-sm sm:text-base font-medium text-[#F4F4F0] truncate">
                     {channel.value}
                   </div>
                 </div>
@@ -161,12 +149,12 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     type="button"
                     onClick={() => copyValue(channel.key, channel.copyText)}
                     aria-label={`Copy ${channel.label}`}
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-[#DED6C8]/20 bg-[#252821] dark:bg-[#121410] hover:border-[#C5A46D] text-[#FAF8F3] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D]"
+                    className="inline-flex items-center justify-center w-10 h-10 rounded-[2px] border border-[#2C2F2A] bg-[#0D0E0D] hover:border-[#EE4B2F] text-[#F4F4F0] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE4B2F]"
                   >
                     {copiedKey === channel.key ? (
-                      <Check className="w-4 h-4 text-[#C5A46D]" />
+                      <Check className="w-4 h-4 text-[#EE4B2F]" />
                     ) : (
-                      <Copy className="w-4 h-4 text-[#DED6C8]" />
+                      <Copy className="w-4 h-4 text-[#A6A69E]" />
                     )}
                   </button>
 
@@ -175,7 +163,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     target={channel.key === 'email' ? undefined : '_blank'}
                     rel={channel.key === 'email' ? undefined : 'noopener noreferrer'}
                     aria-label={channel.actionLabel}
-                    className="inline-flex items-center gap-1 px-3.5 py-2 min-h-[40px] text-xs font-medium text-[#FAF8F3] bg-[#252821] dark:bg-[#121410] border border-[#DED6C8]/20 hover:border-[#A65B43] hover:bg-[#A65B43] rounded-sm transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-3.5 py-2 min-h-[40px] text-xs font-medium text-[#F4F4F0] bg-[#0D0E0D] border border-[#2C2F2A] hover:border-[#EE4B2F] hover:bg-[#EE4B2F] hover:text-white rounded-[2px] transition-colors whitespace-nowrap"
                   >
                     <span>Open</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -183,38 +171,32 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 </div>
               </div>
             ))}
-            </div>
-          </ScrollFlipCard>
+          </div>
 
           {/* Right Column: Interactive Contact Form */}
-          <ScrollFlipCard
-            direction="right"
-            flipDegrees={18}
-            distance={30}
-            className="lg:col-span-7"
-          >
+          <div className="lg:col-span-7">
             <AnimatePresence mode="wait">
               {submitted ? (
                 <motion.div
                   key="submitted-state"
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22 }}
-                  className="editorial-card-dark border-[#C5A46D]/45 p-6 sm:p-8 space-y-6"
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2 }}
+                  className="studio-surface-dark border-[#EE4B2F]/50 p-6 sm:p-8 space-y-6"
                 >
-                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#C5A46D]">
+                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#EE4B2F]">
                     <Check className="w-4 h-4" aria-hidden="true" />
                     <span>Message formatted and ready to send</span>
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="font-display text-3xl sm:text-4xl font-bold text-[#FAF8F3] leading-tight">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#F4F4F0] leading-tight">
                       Thanks, {name}. Send it directly through WhatsApp or Email:
                     </h3>
-                    <p className="text-sm text-[#DED6C8] leading-relaxed">
-                      Subject: <strong className="text-[#FAF8F3]">{resolvedSubject}</strong> ·{' '}
-                      <span className="text-[#C5A46D]">{service}</span>
+                    <p className="text-sm text-[#A6A69E] leading-relaxed">
+                      Subject: <strong className="text-[#F4F4F0]">{resolvedSubject}</strong> ·{' '}
+                      <span className="text-[#EE4B2F]">{service}</span>
                     </p>
                   </div>
 
@@ -223,7 +205,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       href={whatsappBriefUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-[#FAF8F3] bg-[#A65B43] hover:bg-[#8E4B35] rounded-sm transition-colors text-center"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#EE4B2F] hover:bg-[#D9381E] rounded-[2px] transition-colors text-center"
                     >
                       <span>Open in WhatsApp (+250 794669455)</span>
                       <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -231,7 +213,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
                     <a
                       href={mailtoBriefUrl}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium text-[#FAF8F3] bg-[#252821] dark:bg-[#121410] border border-[#DED6C8]/25 hover:border-[#C5A46D] rounded-sm transition-colors text-center break-all sm:break-normal"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium text-[#F4F4F0] bg-[#0D0E0D] border border-[#2C2F2A] hover:border-[#EE4B2F] rounded-[2px] transition-colors text-center break-all sm:break-normal"
                     >
                       <span>Open Email ({contacts.email})</span>
                     </a>
@@ -245,7 +227,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         setSubject('');
                         setMessage('');
                       }}
-                      className="px-4 py-3 min-h-[44px] text-sm font-medium text-[#DED6C8] hover:text-[#FAF8F3] cursor-pointer text-center"
+                      className="px-4 py-3 min-h-[44px] text-sm font-medium text-[#A6A69E] hover:text-[#F4F4F0] cursor-pointer text-center"
                     >
                       Edit note
                     </button>
@@ -260,11 +242,11 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   transition={{ duration: 0.18 }}
                   onSubmit={handleSubmit}
                   noValidate
-                  className="editorial-card-dark p-5 sm:p-7 md:p-8 space-y-5"
+                  className="studio-surface-dark p-5 sm:p-7 md:p-8 space-y-5"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-name" className="block text-xs font-medium text-[#F3EBDD]">
+                      <label htmlFor="contact-name" className="block text-xs font-medium text-[#F4F4F0]">
                         Name
                       </label>
                       <input
@@ -273,12 +255,12 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full px-3.5 py-2.5 min-h-[44px] bg-[#252821] dark:bg-[#121410] border border-[#DED6C8]/20 rounded-sm text-sm text-[#FAF8F3] placeholder:text-[#DED6C8]/50 focus:outline-none focus:ring-2 focus:ring-[#C5A46D]"
+                        className="w-full px-3.5 py-2.5 min-h-[44px] bg-[#0D0E0D] border border-[#2C2F2A] rounded-[2px] text-sm text-[#F4F4F0] placeholder:text-[#75756E] focus:outline-none focus:ring-2 focus:ring-[#EE4B2F]"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="contact-email" className="block text-xs font-medium text-[#F3EBDD]">
+                      <label htmlFor="contact-email" className="block text-xs font-medium text-[#F4F4F0]">
                         Email
                       </label>
                       <input
@@ -287,13 +269,13 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full px-3.5 py-2.5 min-h-[44px] bg-[#252821] dark:bg-[#121410] border border-[#DED6C8]/20 rounded-sm text-sm text-[#FAF8F3] placeholder:text-[#DED6C8]/50 focus:outline-none focus:ring-2 focus:ring-[#C5A46D]"
+                        className="w-full px-3.5 py-2.5 min-h-[44px] bg-[#0D0E0D] border border-[#2C2F2A] rounded-[2px] text-sm text-[#F4F4F0] placeholder:text-[#75756E] focus:outline-none focus:ring-2 focus:ring-[#EE4B2F]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-subject" className="block text-xs font-medium text-[#F3EBDD]">
+                    <label htmlFor="contact-subject" className="block text-xs font-medium text-[#F4F4F0]">
                       Subject
                     </label>
                     <input
@@ -302,13 +284,13 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="Website build, Figma UI, poster design, or event booking"
-                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-[#252821] dark:bg-[#121410] border border-[#DED6C8]/20 rounded-sm text-sm text-[#FAF8F3] placeholder:text-[#DED6C8]/50 focus:outline-none focus:ring-2 focus:ring-[#C5A46D]"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] bg-[#0D0E0D] border border-[#2C2F2A] rounded-[2px] text-sm text-[#F4F4F0] placeholder:text-[#75756E] focus:outline-none focus:ring-2 focus:ring-[#EE4B2F]"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <span className="block text-xs font-medium text-[#F3EBDD]">
-                      What are we working on?
+                    <span className="block text-xs font-medium text-[#F4F4F0]">
+                      Scope
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {SERVICE_OPTIONS.map((option) => {
@@ -318,10 +300,10 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             key={option}
                             type="button"
                             onClick={() => setService(option)}
-                            className={`px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-sm border transition-colors text-left sm:whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] ${
+                            className={`px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-[2px] border transition-colors text-left sm:whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE4B2F] ${
                               active
-                                ? 'bg-[#A65B43] text-[#FAF8F3] border-[#A65B43] font-semibold'
-                                : 'bg-[#252821] dark:bg-[#121410] text-[#DED6C8] border-[#DED6C8]/20 hover:text-[#FAF8F3] hover:border-[#C5A46D]/60'
+                                ? 'bg-[#EE4B2F] text-white border-[#EE4B2F] font-semibold'
+                                : 'bg-[#0D0E0D] text-[#A6A69E] border-[#2C2F2A] hover:text-[#F4F4F0] hover:border-[#EE4B2F]/60'
                             }`}
                           >
                             {option}
@@ -332,7 +314,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="contact-brief" className="block text-xs font-medium text-[#F3EBDD]">
+                    <label htmlFor="contact-brief" className="block text-xs font-medium text-[#F4F4F0]">
                       Message
                     </label>
                     <textarea
@@ -341,23 +323,23 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell me a bit about the project, timeline, or event..."
-                      className="w-full px-3.5 py-3 bg-[#252821] dark:bg-[#121410] border border-[#DED6C8]/20 rounded-sm text-sm text-[#FAF8F3] placeholder:text-[#DED6C8]/50 focus:outline-none focus:ring-2 focus:ring-[#C5A46D] resize-y"
+                      className="w-full px-3.5 py-3 bg-[#0D0E0D] border border-[#2C2F2A] rounded-[2px] text-sm text-[#F4F4F0] placeholder:text-[#75756E] focus:outline-none focus:ring-2 focus:ring-[#EE4B2F] resize-y"
                     />
                   </div>
 
                   {formError && (
-                    <p role="alert" className="text-xs font-medium text-[#C5A46D]">
+                    <p role="alert" className="text-xs font-medium text-[#EE4B2F]">
                       {formError}
                     </p>
                   )}
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-                    <span className="text-xs font-mono text-[#DED6C8]">
+                    <span className="text-xs font-mono text-[#A6A69E]">
                       {contacts.email} · +250 794669455
                     </span>
                     <button
                       type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-[#FAF8F3] bg-[#A65B43] hover:bg-[#8E4B35] rounded-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A46D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#252821] dark:focus-visible:ring-offset-[#121410]"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#EE4B2F] hover:bg-[#D9381E] rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE4B2F]"
                     >
                       <Send className="w-4 h-4" aria-hidden="true" />
                       <span>Send Message</span>
@@ -366,7 +348,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 </motion.form>
               )}
             </AnimatePresence>
-          </ScrollFlipCard>
+          </div>
         </div>
       </div>
     </section>

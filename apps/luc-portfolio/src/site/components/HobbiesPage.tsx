@@ -1,15 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Camera,
-  Coffee,
-  Disc3,
-  Pause,
-  Play,
-  Volume2,
-} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import {
   CustomPhotos,
   HOBBY_NOTES,
@@ -18,56 +8,11 @@ import {
   KENNY_PROFILE,
   SectionId,
 } from '../data/portfolioData';
-import { ScrollFlipCard, ScrollTiltFrame } from './ScrollPrimitives';
 
 interface HobbiesPageProps {
   photos: CustomPhotos;
   onNavigateSection: (section: SectionId) => void;
-  onOpenPhotoUpload: () => void;
 }
-
-type HobbyLabTab = 'barista' | 'drums';
-
-const DRINK_RECIPES = [
-  {
-    id: 'espresso',
-    name: 'Kigali Double Espresso',
-    spec: '18g in -> 36g out · 28s · 93°C',
-    notes: 'Rwandan Bourbon roast, caramel sweetness, silky crema finish',
-    layers: [
-      { label: 'Golden Crema', ratio: 22, color: '#C5A46D', text: '#252821' },
-      { label: 'Espresso Body', ratio: 54, color: '#A65B43', text: '#FAF8F3' },
-      { label: 'Heart & Sweet Base', ratio: 24, color: '#3F2D22', text: '#FAF8F3' },
-    ],
-  },
-  {
-    id: 'cortado',
-    name: 'Velvet Cortado',
-    spec: '36g double shot · 60ml steamed micro-foam',
-    notes: 'Balanced 1:1 warm milk integration, clean roasted cacao edge',
-    layers: [
-      { label: 'Silky Micro-Foam', ratio: 46, color: '#FAF8F3', text: '#252821' },
-      { label: 'Single-Origin Shot', ratio: 54, color: '#A65B43', text: '#FAF8F3' },
-    ],
-  },
-  {
-    id: 'botanical',
-    name: 'Botanical Citrus Fizz',
-    spec: '60ml hibiscus tea · 25ml lime · tonic · ginger',
-    notes: 'Zero-proof botanical cooler mixed for evening gallery pop-ups',
-    layers: [
-      { label: 'Sparkling Tonic & Mint', ratio: 38, color: '#EAE2D2', text: '#252821' },
-      { label: 'Fresh Lime & Ginger', ratio: 26, color: '#C5A46D', text: '#252821' },
-      { label: 'Spiced Hibiscus', ratio: 36, color: '#A65B43', text: '#FAF8F3' },
-    ],
-  },
-] as const;
-
-const DRUM_PATTERNS: Record<'kick' | 'snare' | 'hat', number[]> = {
-  kick: [1, 0, 0, 0, 1, 0, 1, 0],
-  snare: [0, 0, 1, 0, 0, 0, 1, 0],
-  hat: [1, 1, 1, 1, 1, 1, 1, 1],
-};
 
 function HobbyStoryBand({
   story,
@@ -86,101 +31,94 @@ function HobbyStoryBand({
   }, [src]);
 
   return (
-    <article
-      className={`pt-12 border-t border-[#DED6C8] dark:border-[#363B30] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center`}
-    >
+    <article className="pt-10 border-t border-[#E4E4DF] dark:border-[#242622] grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
       {/* Editorial Copy */}
-      <ScrollFlipCard
-        direction={photoOnLeft ? 'right' : 'left'}
-        flipDegrees={18}
-        distance={30}
-        className={`lg:col-span-7 ${photoOnLeft ? 'lg:order-2' : 'lg:order-1'}`}
-      >
-        <div className="space-y-5">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs text-[#C5A46D]">{story.index}</span>
-            <span className="w-6 h-[1px] bg-[#C5A46D]" aria-hidden="true" />
-            <span className="font-mono text-xs text-[#A65B43] dark:text-[#D47E63]">
-              {story.kicker}
-            </span>
-          </div>
+      <div className={`lg:col-span-7 space-y-5 ${photoOnLeft ? 'lg:order-2' : 'lg:order-1'}`}>
+        <div className="flex items-center gap-3 font-mono text-xs text-[#5A5B56] dark:text-[#A6A69E]">
+          <span className="text-[#D9381E] dark:text-[#EE4B2F] tabular-nums">{story.index}</span>
+          <span aria-hidden="true">/</span>
+          <span>{story.kicker}</span>
+        </div>
 
-          <div className="space-y-2">
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#252821] dark:text-[#FAF8F3] leading-[1.0]">
-              {story.title}
-            </h2>
-            <p className="text-sm sm:text-base font-medium text-[#A65B43] dark:text-[#D47E63]">
-              {story.subtitle}
-            </p>
-          </div>
+        <div className="space-y-2">
+          <h3 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#121311] dark:text-[#F4F4F0] leading-[1.04]">
+            {story.title}
+          </h3>
+          <p className="text-sm sm:text-base font-medium text-[#D9381E] dark:text-[#EE4B2F]">
+            {story.subtitle}
+          </p>
+        </div>
 
-          {story.teamLogoUrl && (
-            <div className="inline-flex items-center gap-3 border border-[#DED6C8] dark:border-[#363B30] bg-[#FAF8F3] dark:bg-[#2C3028] pr-4 rounded-[2px]">
-              <img
-                src={story.teamLogoUrl}
-                alt={`${story.teamName ?? 'Team'} logo`}
-                className="h-14 w-24 object-cover bg-black"
-              />
-              <div className="leading-tight">
-                <span className="block font-mono text-[10px] uppercase tracking-widest text-[#C5A46D]">Played for</span>
-                <span className="block text-sm font-semibold text-[#252821] dark:text-[#FAF8F3]">{story.teamName}</span>
+        {story.teamLogoUrl && (
+          <div className="inline-flex items-center gap-3 border border-[#E4E4DF] dark:border-[#262824] bg-[#FFFFFF] dark:bg-[#151715] pr-4 rounded-[2px]">
+            <img
+              src={story.teamLogoUrl}
+              alt={`${story.teamName ?? 'Team'} crest`}
+              referrerPolicy="no-referrer"
+              className="h-12 w-20 object-cover bg-black"
+            />
+            <div className="leading-tight">
+              <span className="block font-mono text-[10px] text-[#5A5B56] dark:text-[#A6A69E]">
+                Played for
+              </span>
+              <span className="block text-sm font-semibold text-[#121311] dark:text-[#F4F4F0]">
+                {story.teamName}
+              </span>
+            </div>
+          </div>
+        )}
+
+        <p className="text-sm sm:text-base text-[#5A5B56] dark:text-[#A6A69E] leading-relaxed max-w-[60ch]">
+          {story.description}
+        </p>
+
+        <ul className="space-y-1.5 text-xs sm:text-sm text-[#121311]/90 dark:text-[#F4F4F0]/90 list-disc pl-4 marker:text-[#D9381E] dark:marker:text-[#EE4B2F]">
+          {story.highlights.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+
+        {/* Clean 3-column Hairline Metrics */}
+        <div className="pt-4 border-t border-[#E4E4DF] dark:border-[#242622] grid grid-cols-3 gap-4 max-w-lg">
+          {story.metrics.map((metric) => (
+            <div key={metric.label} className="space-y-0.5">
+              <div className="font-display text-xl sm:text-2xl font-bold text-[#121311] dark:text-[#F4F4F0] tabular-nums">
+                {metric.value}
+              </div>
+              <div className="text-[11px] font-mono text-[#5A5B56] dark:text-[#A6A69E]">
+                {metric.label}
               </div>
             </div>
-          )}
-
-          <p className="text-sm sm:text-base text-[#4A4E43] dark:text-[#CFC7B8] leading-relaxed max-w-[60ch]">
-            {story.description}
-          </p>
-
-          <ul className="space-y-2 text-xs sm:text-sm text-[#252821]/90 dark:text-[#F3EBDD]/90 list-disc pl-4 marker:text-[#C5A46D]">
-            {story.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-
-          {/* Clean 3-column Hairline Metrics */}
-          <div className="pt-4 border-t border-[#DED6C8] dark:border-[#363B30] grid grid-cols-3 gap-4 max-w-lg">
-            {story.metrics.map((metric) => (
-              <div key={metric.label} className="space-y-0.5">
-                <div className="font-display text-2xl sm:text-3xl font-bold text-[#252821] dark:text-[#FAF8F3] tabular-nums">
-                  {metric.value}
-                </div>
-                <div className="text-[11px] font-mono text-[#5B5F52] dark:text-[#A8A295]">
-                  {metric.label}
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
-      </ScrollFlipCard>
+      </div>
 
-      {/* Scroll-Coupled 3D Rotating Portrait Frame */}
-      <ScrollTiltFrame
-        side={photoOnLeft ? 'left' : 'right'}
-        className={`lg:col-span-5 ${photoOnLeft ? 'lg:order-1' : 'lg:order-2'}`}
+      {/* Gallery Portrait Frame */}
+      <figure
+        className={`lg:col-span-5 studio-surface p-3 transition-colors duration-200 ${
+          photoOnLeft ? 'lg:order-1' : 'lg:order-2'
+        }`}
       >
-        <figure className="bg-[#FAF8F3] dark:bg-[#2C3028] border border-[#DED6C8] dark:border-[#DED6C8]/20 p-3 shadow-[0_22px_44px_-24px_rgba(37,40,33,0.3)] dark:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)] transition-colors duration-200">
-          <div className="aspect-[4/3] sm:aspect-[4/4] overflow-hidden bg-[#DED6C8]/40 dark:bg-[#1E211B]">
-            {!imgError && src ? (
-              <img
-                src={src}
-                alt={story.imageAlt}
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.04]"
-              />
-            ) : (
-              <div className="w-full h-full flex items-end p-5 bg-[#252821] dark:bg-[#1E211B]">
-                <span className="font-display text-xl text-[#FAF8F3]">{story.title}</span>
-              </div>
-            )}
-          </div>
-          <figcaption className="pt-3 px-1 flex items-center justify-between text-xs font-mono text-[#5B5F52] dark:text-[#CFC7B8]">
-            <span>{story.index} · Off the Clock</span>
-            <span className="text-[#A65B43] dark:text-[#D47E63]">{KENNY_PROFILE.location}</span>
-          </figcaption>
-        </figure>
-      </ScrollTiltFrame>
+        <div className="aspect-[4/3] sm:aspect-[4/4] overflow-hidden bg-[#EAEAE5] dark:bg-[#1A1C19]">
+          {!imgError && src ? (
+            <img
+              src={src}
+              alt={story.imageAlt}
+              referrerPolicy="no-referrer"
+              onError={() => setImgError(true)}
+              className="w-full h-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.03]"
+            />
+          ) : (
+            <div className="w-full h-full flex items-end p-5 bg-[#151715]">
+              <span className="font-display text-xl text-[#F4F4F0]">{story.title}</span>
+            </div>
+          )}
+        </div>
+        <figcaption className="pt-3 px-1 flex items-center justify-between text-[11px] font-mono text-[#5A5B56] dark:text-[#A6A69E] tabular-nums">
+          <span>{story.index} / Off the Clock</span>
+          <span>{KENNY_PROFILE.location}</span>
+        </figcaption>
+      </figure>
     </article>
   );
 }
@@ -188,159 +126,39 @@ function HobbyStoryBand({
 export function HobbiesPage({
   photos,
   onNavigateSection,
-  onOpenPhotoUpload,
 }: HobbiesPageProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const [activeTab, setActiveTab] = useState<HobbyLabTab>('barista');
-  const [drinkIndex, setDrinkIndex] = useState<number>(0);
-
-  // Web Audio drum synthesizer state
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [bpm, setBpm] = useState(96);
-  const [currentStep, setCurrentStep] = useState<number>(0);
-  const [lastHit, setLastHit] = useState<string>('Ready');
-  const audioCtxRef = useRef<AudioContext | null>(null);
-
-  const getAudioCtx = useCallback(() => {
-    if (typeof window === 'undefined') return null;
-    if (!audioCtxRef.current) {
-      const AudioContextClass =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (AudioContextClass) {
-        audioCtxRef.current = new AudioContextClass();
-      }
-    }
-    if (audioCtxRef.current && audioCtxRef.current.state === 'suspended') {
-      void audioCtxRef.current.resume();
-    }
-    return audioCtxRef.current;
-  }, []);
-
-  const triggerDrumHit = useCallback(
-    (piece: 'kick' | 'snare' | 'hat') => {
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-
-      const now = ctx.currentTime;
-      setLastHit(
-        piece === 'kick' ? 'Kick Drum' : piece === 'snare' ? 'Maple Snare' : 'Brass Hi-Hat'
-      );
-
-      if (piece === 'kick') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(145, now);
-        osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
-        gain.gain.setValueAtTime(0.8, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.24);
-      } else if (piece === 'snare') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(220, now);
-        osc.frequency.exponentialRampToValueAtTime(110, now + 0.08);
-        gain.gain.setValueAtTime(0.45, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.15);
-      } else {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(760, now);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.07);
-      }
-    },
-    [getAudioCtx]
-  );
-
-  useEffect(() => {
-    if (!isPlaying) return;
-    const stepMs = (60 / bpm / 2) * 1000;
-    const interval = window.setInterval(() => {
-      setCurrentStep((prev) => {
-        const next = (prev + 1) % 8;
-        if (DRUM_PATTERNS.kick[next]) triggerDrumHit('kick');
-        if (DRUM_PATTERNS.snare[next]) triggerDrumHit('snare');
-        if (DRUM_PATTERNS.hat[next]) triggerDrumHit('hat');
-        return next;
-      });
-    }, stepMs);
-    return () => window.clearInterval(interval);
-  }, [isPlaying, bpm, triggerDrumHit]);
-
-  useEffect(() => {
-    return () => {
-      if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
-        void audioCtxRef.current.close();
-      }
-    };
-  }, []);
-
-  const currentDrink = DRINK_RECIPES[drinkIndex];
-
   return (
     <section
       id="hobbies"
       aria-labelledby="hobbies-heading"
-      className="bg-[#F3EBDD] dark:bg-[#252821] border-b border-[#DED6C8] dark:border-[#DED6C8]/15 transition-colors duration-200"
+      className="bg-[#F6F6F3] dark:bg-[#0D0E0D] border-b border-[#E4E4DF] dark:border-[#242622] transition-colors duration-200"
     >
       {/* Editorial Hobbies Header & Stories */}
-      <div className="py-20 sm:py-28 border-b border-[#DED6C8] dark:border-[#DED6C8]/15">
-        <div className="mx-auto max-w-[1220px] px-4 sm:px-6 md:px-10 space-y-14">
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="w-8 h-[1px] bg-[#C5A46D]" aria-hidden="true" />
-                <p className="text-xs sm:text-sm font-mono text-[#A65B43] dark:text-[#D47E63]">
-                  Off the Clock · Side Hobbies
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={onOpenPhotoUpload}
-                className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-xs font-semibold text-[#252821] dark:text-[#FAF8F3] bg-[#FAF8F3] dark:bg-[#2C3028] border border-[#DED6C8] dark:border-[#DED6C8]/20 hover:border-[#A65B43] dark:hover:border-[#D47E63] hover:text-[#A65B43] dark:hover:text-[#D47E63] rounded-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A65B43]"
+      <div className="py-14 sm:py-20 border-b border-[#E4E4DF] dark:border-[#242622]">
+        <div className="mx-auto max-w-[1220px] px-4 sm:px-6 md:px-10 space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+            <div className="lg:col-span-8 space-y-3">
+              <p className="text-xs font-mono text-[#D9381E] dark:text-[#EE4B2F]">
+                05 / Off the Clock
+              </p>
+              <h2
+                id="hobbies-heading"
+                className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#121311] dark:text-[#F4F4F0] leading-[1.0]"
+                style={{ textWrap: 'balance' }}
               >
-                <Camera className="w-3.5 h-3.5 text-[#A65B43] dark:text-[#D47E63]" aria-hidden="true" />
-                <span>Update Basketball &amp; Drums Photos</span>
-              </button>
+                Espresso, court vision &amp; acoustic rhythm.
+              </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-              <div className="lg:col-span-8 space-y-4">
-                <h2
-                  id="hobbies-heading"
-                  className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#252821] dark:text-[#FAF8F3] leading-[0.96]"
-                  style={{ textWrap: 'balance' }}
-                >
-                  Espresso, court vision <span className="italic font-semibold">&amp; acoustic rhythm.</span>
-                </h2>
-              </div>
-
-              <div className="lg:col-span-4">
-                <p className="text-sm sm:text-base text-[#4A4E43] dark:text-[#CFC7B8] leading-relaxed">
-                  Coffee, basketball and drums.
-                </p>
-              </div>
+            <div className="lg:col-span-4">
+              <p className="text-sm text-[#5A5B56] dark:text-[#A6A69E] leading-relaxed">
+                Outside the code editor: dialing Rwandan espresso, running point for Dream Hoopers, and keeping acoustic time on drums.
+              </p>
             </div>
           </div>
 
-          {/* 3 Editorial Hobby Stories with Scroll 3D Transitions */}
-          <div className="space-y-14">
+          {/* 3 Editorial Hobby Stories */}
+          <div className="space-y-10">
             {HOBBY_STORIES.map((story, idx) => {
               const resolvedSrc = story.imageKey
                 ? photos[story.imageKey]
@@ -359,17 +177,14 @@ export function HobbiesPage({
       </div>
 
       {/* Hobby Voices / Bar, Court & Stage Notes */}
-      <div className="py-20 sm:py-24 bg-[#FAF8F3] dark:bg-[#252821] transition-colors duration-200">
-        <div className="mx-auto max-w-[1220px] px-4 sm:px-6 md:px-10 space-y-10">
+      <div className="py-14 sm:py-18 bg-[#FFFFFF] dark:bg-[#111210] transition-colors duration-200">
+        <div className="mx-auto max-w-[1220px] px-4 sm:px-6 md:px-10 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="flex items-center gap-3">
-                <span className="w-6 h-[1px] bg-[#C5A46D]" aria-hidden="true" />
-                <p className="text-xs sm:text-sm font-mono text-[#A65B43] dark:text-[#D47E63]">
-                  Bar, Court &amp; Stage Notes
-                </p>
-              </div>
-              <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#252821] dark:text-[#FAF8F3] leading-[1.0]">
+              <p className="text-xs font-mono text-[#D9381E] dark:text-[#EE4B2F]">
+                Bar, Court &amp; Stage Notes
+              </p>
+              <h3 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#121311] dark:text-[#F4F4F0] leading-[1.04]">
                 From teammates, coaches &amp; hospitality leads.
               </h3>
             </div>
@@ -378,56 +193,48 @@ export function HobbiesPage({
               <button
                 type="button"
                 onClick={() => onNavigateSection('projects')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold text-[#252821] dark:text-[#FAF8F3] bg-[#F3EBDD] dark:bg-[#2C3028] border border-[#DED6C8] dark:border-[#DED6C8]/20 hover:border-[#A65B43] rounded-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-semibold text-[#121311] dark:text-[#F4F4F0] bg-[#F6F6F3] dark:bg-[#151715] border border-[#E4E4DF] dark:border-[#262824] hover:border-[#121311] dark:hover:border-[#F4F4F0] rounded-[2px] transition-colors cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                <span>View Engineering Projects</span>
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>View Engineering Work</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigateSection('contact')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold text-[#FAF8F3] bg-[#A65B43] hover:bg-[#8E4B35] rounded-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#D9381E] hover:bg-[#B82D17] dark:bg-[#EE4B2F] rounded-[2px] transition-colors cursor-pointer"
               >
                 <span>Get in touch</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {HOBBY_NOTES.map((item, idx) => (
-              <ScrollFlipCard
+          <div className="grid grid-cols-1 md:grid-cols-3 border border-[#E4E4DF] dark:border-[#262824] divide-y md:divide-y-0 md:divide-x divide-[#E4E4DF] dark:divide-[#262824] bg-[#F6F6F3] dark:bg-[#151715]">
+            {HOBBY_NOTES.map((item) => (
+              <figure
                 key={item.id}
-                direction={idx % 2 === 0 ? 'left' : 'right'}
-                flipDegrees={18}
-                distance={30}
+                className="p-6 sm:p-7 flex flex-col justify-between gap-5"
               >
-                <motion.figure
-                  whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="h-full bg-[#F3EBDD] dark:bg-[#2C3028] border border-[#DED6C8] dark:border-[#DED6C8]/20 hover:border-[#A65B43]/50 dark:hover:border-[#D47E63]/50 rounded-sm p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors duration-200"
-                >
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#5B5F52] dark:text-[#CFC7B8]">
-                      <span>{item.discipline}</span>
-                      <span className="text-[#A65B43] dark:text-[#D47E63]">{item.outcome}</span>
-                    </div>
-                    <blockquote className="text-sm text-[#252821] dark:text-[#F3EBDD] leading-relaxed">
-                      “{item.quote}”
-                    </blockquote>
+                <div className="space-y-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#5A5B56] dark:text-[#A6A69E]">
+                    <span>{item.discipline}</span>
+                    <span className="text-[#D9381E] dark:text-[#EE4B2F]">{item.outcome}</span>
                   </div>
+                  <blockquote className="text-sm text-[#121311] dark:text-[#F4F4F0] leading-relaxed">
+                    “{item.quote}”
+                  </blockquote>
+                </div>
 
-                  <figcaption className="pt-4 border-t border-[#DED6C8] dark:border-[#DED6C8]/15">
-                    <div className="font-display text-xl font-bold text-[#252821] dark:text-[#FAF8F3]">
-                      {item.author}
-                    </div>
-                    <div className="text-xs text-[#5B5F52] dark:text-[#A8A295] mt-0.5">
-                      {item.role} · {item.organization}
-                    </div>
-                  </figcaption>
-                </motion.figure>
-              </ScrollFlipCard>
+                <figcaption className="pt-4 border-t border-[#E4E4DF] dark:border-[#262824]">
+                  <div className="font-display text-base font-bold text-[#121311] dark:text-[#F4F4F0]">
+                    {item.author}
+                  </div>
+                  <div className="text-xs text-[#5A5B56] dark:text-[#A6A69E] mt-0.5">
+                    {item.role} · {item.organization}
+                  </div>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>

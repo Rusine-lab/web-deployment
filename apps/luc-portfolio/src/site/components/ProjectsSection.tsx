@@ -6,7 +6,6 @@ import {
   ProjectCategory,
   ProjectItem,
 } from '../data/portfolioData';
-import { ScrollFlipCard, ScrollTiltFrame } from './ScrollPrimitives';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -18,16 +17,22 @@ const FILTER_OPTIONS: Array<'All Work' | ProjectCategory> = [
   'Graphic Design',
 ];
 
-function ProjectThumbnail({ project }: { project: ProjectItem }) {
+function ProjectThumbnail({
+  project,
+  focusLeft,
+}: {
+  project: ProjectItem;
+  focusLeft?: boolean;
+}) {
   const [failed, setFailed] = useState(false);
 
   if (!project.imageUrl || failed) {
     return (
-      <div className="w-full h-full flex flex-col justify-end p-6 bg-[#252821] dark:bg-[#121410]">
-        <span className="font-mono text-xs text-[#C5A46D] tabular-nums">
+      <div className="w-full h-full flex flex-col justify-end p-6 bg-[#151715]">
+        <span className="font-mono text-xs text-[#EE4B2F] tabular-nums">
           {project.category} · {project.year}
         </span>
-        <div className="font-display text-2xl font-bold text-[#FAF8F3] mt-2">{project.title}</div>
+        <div className="font-display text-2xl font-bold text-[#F4F4F0] mt-2">{project.title}</div>
       </div>
     );
   }
@@ -38,7 +43,9 @@ function ProjectThumbnail({ project }: { project: ProjectItem }) {
       alt={project.imageAlt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+      className={`w-full h-full object-cover ${
+        focusLeft ? 'object-[22%_50%]' : 'object-center'
+      } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
     />
   );
 }
@@ -56,35 +63,31 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="py-20 sm:py-28 bg-[#F3EBDD] dark:bg-[#252821] border-b border-[#DED6C8] dark:border-[#DED6C8]/15 transition-colors duration-200"
+      className="py-14 sm:py-20 bg-[#F6F6F3] dark:bg-[#0D0E0D] border-b border-[#E4E4DF] dark:border-[#242622] transition-colors duration-200"
     >
-      <div className="mx-auto max-w-[1220px] px-4 sm:px-6 md:px-10 space-y-12 sm:space-y-14">
-        {/* Editorial Header & Filter Tabs */}
-        <ScrollFlipCard direction="up" flipDegrees={14} distance={28}>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="mx-auto max-w-[1220px] px-4 sm:px-6 md:px-10 space-y-10 sm:space-y-12">
+        {/* Section Header + Filter Segmented Control */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="flex items-center gap-3">
-              <span className="w-7 h-[1px] bg-[#C5A46D]" aria-hidden="true" />
-              <p className="text-xs sm:text-sm font-mono text-[#A65B43] dark:text-[#D47E63]">
-                Selected Exhibition
-              </p>
-            </div>
+            <p className="text-xs font-mono text-[#D9381E] dark:text-[#EE4B2F]">
+              01 / Selected Exhibition
+            </p>
             <h2
               id="projects-heading"
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#252821] dark:text-[#FAF8F3] leading-[0.98]"
+              className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#121311] dark:text-[#F4F4F0] leading-[1.0]"
               style={{ textWrap: 'balance' }}
             >
-              Projects &amp; <span className="italic font-semibold">case studies.</span>
+              Selected projects &amp; case studies.
             </h2>
-            <p className="text-sm text-[#4A4E43] dark:text-[#CFC7B8]">
-              Tap a project to see the story.
+            <p className="text-sm sm:text-base text-[#5A5B56] dark:text-[#A6A69E]">
+              Client storefronts, Figma component architectures, and printed brand identities.
             </p>
           </div>
 
           <div
             role="tablist"
             aria-label="Filter projects by discipline"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#FAF8F3] dark:bg-[#2C3028] border border-[#DED6C8] dark:border-[#DED6C8]/20 rounded-sm self-start lg:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#FFFFFF] dark:bg-[#151715] border border-[#E4E4DF] dark:border-[#262824] rounded-[2px] self-start lg:self-auto"
           >
             {FILTER_OPTIONS.map((option) => {
               const isActive = activeFilter === option;
@@ -95,17 +98,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(option)}
-                  className={`relative px-4 py-2 min-h-[38px] text-xs font-semibold rounded-[2px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A65B43] ${
+                  className={`relative px-4 py-2 min-h-[38px] text-xs font-semibold rounded-[2px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9381E] ${
                     isActive
-                      ? 'text-[#FAF8F3]'
-                      : 'text-[#5B5F52] dark:text-[#CFC7B8] hover:text-[#252821] dark:hover:text-[#FAF8F3]'
+                      ? 'text-white'
+                      : 'text-[#5A5B56] dark:text-[#A6A69E] hover:text-[#121311] dark:hover:text-[#F4F4F0]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="projects-filter-pill"
+                      layoutId="projects-filter-indicator"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 rounded-[2px] bg-[#A65B43]"
+                      className="absolute inset-0 rounded-[2px] bg-[#121311] dark:bg-[#EE4B2F]"
                     />
                   )}
                   <span className="relative z-10">{option}</span>
@@ -113,111 +116,115 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               );
             })}
           </div>
-          </div>
-        </ScrollFlipCard>
+        </div>
 
-        {/* Editorial Gallery Grid */}
-        <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        {/* Asymmetric Editorial Exhibition Grid */}
+        <motion.div layout className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => {
-              const isWideSpotlight = idx === 0 && activeFilter === 'All Work';
-              const photoOnLeft = idx % 2 === 1 || isWideSpotlight;
+              const isWideLead = idx === 0 && activeFilter === 'All Work';
+              const isFourthWide = idx === 3 && activeFilter === 'All Work';
+              const colSpanClass =
+                isWideLead || isFourthWide ? 'lg:col-span-12' : 'lg:col-span-6';
 
               return (
                 <motion.article
                   key={project.id}
                   layout
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: 26, rotateX: -22, transformPerspective: 1000 }
-                  }
-                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                  viewport={{ once: false, amount: 0.16 }}
-                  whileHover={prefersReducedMotion ? undefined : { y: -5 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, scale: 0.94, rotateX: 12, transformPerspective: 1000 }
-                  }
-                  transition={{
-                    duration: 0.55,
-                    delay: Math.min(idx * 0.05, 0.2),
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className={`group editorial-card hover:border-[#A65B43] dark:hover:border-[#D47E63] transition-colors duration-200 overflow-hidden ${
-                    isWideSpotlight ? 'lg:col-span-2' : ''
-                  }`}
+                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className={`group studio-surface hover:border-[#121311]/45 dark:hover:border-[#F4F4F0]/35 transition-colors duration-200 overflow-hidden ${colSpanClass}`}
                 >
                   <button
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className={`w-full h-full p-6 sm:p-8 flex flex-col sm:flex-row ${
-                      photoOnLeft ? 'sm:flex-row-reverse' : 'sm:flex-row'
-                    } items-center justify-between gap-7 sm:gap-9 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A65B43] focus-visible:ring-inset`}
+                    className={`w-full h-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9381E] focus-visible:ring-inset ${
+                      isWideLead
+                        ? 'grid grid-cols-1 lg:grid-cols-12 items-stretch'
+                        : isFourthWide
+                          ? 'grid grid-cols-1 lg:grid-cols-12 items-stretch'
+                          : 'flex flex-col justify-between'
+                    }`}
                   >
+                    {/* Media Frame */}
+                    <div
+                      className={`overflow-hidden bg-[#EAEAE5] dark:bg-[#1A1C19] ${
+                        isWideLead
+                          ? 'lg:col-span-7 aspect-[16/10] lg:aspect-auto lg:min-h-[380px] lg:order-2 border-b lg:border-b-0 lg:border-l border-[#E4E4DF] dark:border-[#262824]'
+                          : isFourthWide
+                            ? 'lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[320px] border-b lg:border-b-0 lg:border-r border-[#E4E4DF] dark:border-[#262824]'
+                            : 'aspect-[16/10] w-full border-b border-[#E4E4DF] dark:border-[#262824]'
+                      }`}
+                    >
+                      <ProjectThumbnail
+                        project={project}
+                        focusLeft={project.id === 'swiss-type-posters'}
+                      />
+                    </div>
+
                     {/* Editorial Narrative Column */}
-                    <div className="flex-1 min-w-0 space-y-3.5">
-                      <div className="font-mono text-xs text-[#A65B43] dark:text-[#D47E63] tabular-nums">
-                        {project.category} · {project.year} · {project.client}
+                    <div
+                      className={`p-5 sm:p-7 flex flex-col justify-between gap-5 ${
+                        isWideLead
+                          ? 'lg:col-span-5 lg:order-1'
+                          : isFourthWide
+                            ? 'lg:col-span-6'
+                            : 'flex-1'
+                      }`}
+                    >
+                      <div className="space-y-3.5">
+                        <div className="font-mono text-xs text-[#5A5B56] dark:text-[#A6A69E] tabular-nums">
+                          <span className="text-[#D9381E] dark:text-[#EE4B2F]">{project.category}</span>
+                          <span aria-hidden="true"> · </span>
+                          <span>{project.year}</span>
+                          <span aria-hidden="true"> · </span>
+                          <span>{project.client}</span>
+                        </div>
+
+                        <h3
+                          className={`font-display font-bold tracking-tight text-[#121311] dark:text-[#F4F4F0] leading-[1.04] group-hover:text-[#D9381E] dark:group-hover:text-[#EE4B2F] transition-colors ${
+                            isWideLead ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'
+                          }`}
+                        >
+                          {project.title}
+                        </h3>
+
+                        <p className="text-sm text-[#5A5B56] dark:text-[#A6A69E] leading-relaxed max-w-[54ch]">
+                          {isWideLead || isFourthWide ? project.summary : project.subtitle}
+                        </p>
                       </div>
 
-                      <h3
-                        className={`font-display font-bold tracking-tight text-[#252821] dark:text-[#FAF8F3] leading-[1.02] group-hover:text-[#A65B43] dark:group-hover:text-[#D47E63] transition-colors ${
-                          isWideSpotlight ? 'text-3xl sm:text-4xl md:text-5xl' : 'text-2xl sm:text-3xl'
-                        }`}
-                      >
-                        {project.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-sm text-[#4A4E43] dark:text-[#CFC7B8] leading-relaxed max-w-[56ch]">
-                        {isWideSpotlight ? project.summary : project.subtitle}
-                      </p>
-
-                      {/* Clean Unboxed Technologies Line */}
-                      <div className="text-[11px] sm:text-xs font-mono text-[#5B5F52] dark:text-[#A8A295] pt-0.5">
-                        {project.technologies.join(' · ')}
-                      </div>
-
-                      {isWideSpotlight && (
-                        <div className="grid grid-cols-3 gap-5 pt-3 border-t border-[#DED6C8] dark:border-[#383D32] max-w-md">
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#E4E4DF] dark:border-[#262824]">
                           {project.metrics.map((metric) => (
                             <div key={metric.label}>
-                              <div className="font-display text-2xl sm:text-3xl font-bold tabular-nums leading-none text-[#252821] dark:text-[#FAF8F3]">
+                              <div className="font-display text-xl sm:text-2xl font-bold tabular-nums leading-none text-[#121311] dark:text-[#F4F4F0]">
                                 {metric.value}
                               </div>
-                              <div className="text-[11px] font-mono text-[#5B5F52] dark:text-[#A8A295] mt-1">
+                              <div className="text-[11px] font-mono text-[#5A5B56] dark:text-[#A6A69E] mt-1">
                                 {metric.label}
                               </div>
                             </div>
                           ))}
                         </div>
-                      )}
 
-                      <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-[#A65B43] dark:text-[#D47E63]">
-                        <span>Read case study</span>
-                        <ArrowUpRight
-                          className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
+                        <div className="flex items-center justify-between gap-4 pt-1">
+                          <span className="text-[11px] font-mono text-[#5A5B56] dark:text-[#A6A69E] truncate">
+                            {project.technologies.join(' · ')}
+                          </span>
 
-                    {/* Matted Editorial Thumbnail Placed Aside (Scroll-Reactive 3D Tilt) */}
-                    <ScrollTiltFrame
-                      side={photoOnLeft ? 'left' : 'right'}
-                      className={`shrink-0 ${
-                        isWideSpotlight
-                          ? 'w-full sm:w-72 md:w-84 h-56 sm:h-64'
-                          : 'w-full sm:w-48 md:w-52 h-52 sm:h-52'
-                      }`}
-                    >
-                      <div className="w-full h-full bg-[#F3EBDD] dark:bg-[#252821] border border-[#DED6C8] dark:border-[#DED6C8]/20 p-2 transition-colors duration-200">
-                        <div className="w-full h-full overflow-hidden bg-[#DED6C8]/40 dark:bg-[#1E211B]">
-                          <ProjectThumbnail project={project} />
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D9381E] dark:text-[#EE4B2F] whitespace-nowrap shrink-0">
+                            <span>Read case study</span>
+                            <ArrowUpRight
+                              className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </span>
                         </div>
                       </div>
-                    </ScrollTiltFrame>
+                    </div>
                   </button>
                 </motion.article>
               );
